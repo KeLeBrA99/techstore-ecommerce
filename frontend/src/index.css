@@ -1,0 +1,196 @@
+/* -------------------------------------- */
+/* 1. CONFIGURACIÓN Y VARIABLES
+/* -------------------------------------- */
+:root {
+  /* Paleta de Colores (Tech Moderna) */
+  --color-primary: #1f2937; /* Azul/Gris Oscuro (para navbar/footer) */
+  --color-primary-light: #374151;
+  --color-accent: #3b82f6; /* Azul Vibrante (para botones/links) */
+  --color-accent-hover: #2563eb; /* Azul más oscuro (hover) */
+  
+  /* Neutrales */
+  --color-text-dark: #111827; /* Casi negro (para títulos) */
+  --color-text: #374151; /* Gris oscuro (para texto) */
+  --color-text-light: #6b7280; /* Gris claro (para texto secundario) */
+  
+  /* --- ESTA ES LA SOLUCIÓN --- */
+  --color-bg: #ffffff; /* Fondo principal (BLANCO) */
+  --color-card-bg: #ffffff; /* Fondo de tarjetas (BLANCO) */
+  /* ------------------------------ */
+
+  --color-border: #e5e7eb; /* Gris para bordes */
+  
+  /* Feedback */
+  --color-success: #10b981;
+  --color-error: #ef4444;
+
+  /* Tipografía */
+  --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Oxygen',
+    'Ubuntu', 'Cantarell', 'Fira Sans', 'Droid Sans', 'Helvetica Neue',
+    sans-serif;
+  --font-mono: source-code-pro, Menlo, Monaco, Consolas, 'Courier New',
+    monospace;
+}
+
+/* -------------------------------------- */
+/* 2. RESET Y ESTILOS BASE
+/* -------------------------------------- */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-sans); 
+  color: var(--color-text);
+  background-color: var(--color-bg); /* Ahora será blanco */
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+
+code {
+  font-family: var(--font-mono);
+}
+
+a {
+  color: var(--color-accent);
+  text-decoration: none; 
+  transition: color 0.2s ease-in-out;
+}
+
+a:hover {
+  color: var(--color-accent-hover);
+  text-decoration: underline; 
+}
+
+/* -------------------------------------- */
+/* 3. UTILIDADES DE LAYOUT
+/* -------------------------------------- */
+.container {
+  max-width: 1280px; 
+  margin: 0 auto;
+  padding: 0 1.5rem; 
+}
+
+/* -------------------------------------- */
+/* 4. COMPONENTES (Botones, Inputs)
+/* -------------------------------------- */
+.btn {
+  padding: 0.65rem 1.25rem;
+  border-radius: 0.5rem;
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-weight: 600;
+  font-size: 0.95rem;
+  transition: all 0.2s ease-in-out;
+  text-decoration: none;
+  display: inline-block;
+  text-align: center;
+  box-shadow: 0 1px 3px 0 rgba(0, 0, 0, 0.05);
+}
+
+.btn-primary {
+  background-color: var(--color-accent);
+  color: white;
+}
+
+.btn-primary:hover {
+  background-color: var(--color-accent-hover);
+  transform: translateY(-2px); 
+  box-shadow: 0 4px 10px 0 rgba(59, 130, 246, 0.3); 
+}
+
+.btn-secondary {
+  background: var(--color-card-bg); /* Ahora es blanco */
+  color: var(--color-text);
+  border-color: var(--color-border);
+}
+
+.btn-secondary:hover {
+  background: #f9fafb; /* Un gris muy sutil al hacer hover */
+  border-color: #d1d5db;
+}
+
+/* Estilos para inputs */
+input,
+textarea,
+select {
+  font-family: var(--font-sans);
+  font-size: 0.95rem;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--color-border);
+  border-radius: 0.5rem;
+  background-color: var(--color-card-bg); /* Ahora es blanco */
+  color: var(--color-text);
+  transition: border-color 0.2s, box-shadow 0.2s;
+  width: 100%; 
+}
+
+input:focus,
+textarea:focus,
+select:focus {
+  outline: none;
+  border-color: var(--color-accent);
+  box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.15); 
+}
+
+input:disabled,
+textarea:disabled,
+select:disabled {
+  background-color: #f3f4f6;
+  cursor: not-allowed;
+}
+
+/* -------------------------------------- */
+/* 5. ANIMACIONES Y UTILIDADES
+/* -------------------------------------- */
+
+/* Animación de spin (sin cambios) */
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+/* Animaciones (sin cambios) */
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes slideInUp {
+  from { transform: translateY(20px); opacity: 0; }
+  to { transform: translateY(0); opacity: 1; }
+}
+
+.fade-in { animation: fadeIn 0.3s ease-in; }
+.slide-in-up { animation: slideInUp 0.3s ease-out; }
+
+/* Line clamp (sin cambios) */
+.line-clamp-1, .line-clamp-2, .line-clamp-3 {
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+.line-clamp-1 { -webkit-line-clamp: 1; }
+.line-clamp-2 { -webkit-line-clamp: 2; }
+.line-clamp-3 { -webkit-line-clamp: 3; }
+
+/* -------------------------------------- */
+/* 6. SCROLLBAR (Opcional, mejorado)
+/* -------------------------------------- */
+::-webkit-scrollbar { 
+  width: 8px; 
+  height: 8px;
+}
+::-webkit-scrollbar-track { 
+  background: #f1f1f1; 
+}
+::-webkit-scrollbar-thumb { 
+  background: #d1d5db; 
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover { 
+  background: #b0b8c2; 
+}
+
