@@ -1,0 +1,42 @@
+# Levanta MySQL y la API con datos de demostración:
+#   docker compose up --build
+# Las credenciales de este archivo son solo para desarrollo local.
+services:
+  db:
+    image: mysql:8.4
+    environment:
+      MYSQL_ROOT_PASSWORD: techstore_dev
+      MYSQL_DATABASE: techstore_db
+    command: --character-set-server=utf8mb4 --collation-server=utf8mb4_unicode_ci
+    volumes:
+      - ./backend/database/schema.sql:/docker-entrypoint-initdb.d/schema.sql:ro
+      - db_data:/var/lib/mysql
+    ports:
+      - "3307:3306"
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "-uroot", "-ptechstore_dev"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+
+  api:
+    build: ./backend
+    environment:
+      NODE_ENV: development
+      PORT: 5000
+      DB_HOST: db
+      DB_USER: root
+      DB_PASSWORD: techstore_dev
+      DB_NAME: techstore_db
+      JWT_SECRET: clave-solo-para-desarrollo-local
+      ALLOWED_ORIGINS: http://localhost:3000
+    # Crea los usuarios de demostración y luego arranca la API.
+    command: sh -c "node database/seed.js && node server.js"
+    ports:
+      - "5000:5000"
+    depends_on:
+      db:
+        condition: service_healthy
+
+volumes:
+  db_data:

@@ -165,13 +165,8 @@ INSERT INTO products (name, brand, description, price, stock, image_url, categor
 '{"storage": "128GB", "color": "Azul Mar", "chip": "Google Tensor G2", "camera": "64MP", "screen": "6.1 pulgadas"}',
 4.4, 887, FALSE);
 
--- Crear usuario admin de prueba (password: admin123)
-INSERT INTO users (name, email, password, role) VALUES
-('Admin', 'admin@techstore.com', '$2b$10$YourHashedPasswordHere', 'admin');
-
--- Crear usuario de prueba (password: test123)
-INSERT INTO users (name, email, password, phone, address) VALUES
-('Usuario Test', 'test@techstore.com', '$2b$10$YourHashedPasswordHere', '+57 300 123 4567', 'Calle 123 #45-67, Bogotá');
+-- Los usuarios de demostración (admin y cliente) se crean con `npm run seed`,
+-- que genera los hashes de contraseña con bcrypt.
 
 -- Índices adicionales para optimización
 CREATE INDEX idx_product_name ON products(name);
